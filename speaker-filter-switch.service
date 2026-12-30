@@ -1,0 +1,11 @@
+[Unit]
+Description=Bypass T440p speaker filter on headphones
+After=pipewire-pulse.service filter-chain.service
+
+[Service]
+ExecStart=%h/t440p-unrattle/speaker-filter-switch.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target
