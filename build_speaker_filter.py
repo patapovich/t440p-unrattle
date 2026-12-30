@@ -87,8 +87,9 @@ def main():
               f'"at_{i}" = 3', f'"rt_{i}" = {rel}']
     comp = "\n              ".join(c)
 
-    # Internal = hidden from the output list; the smart filter still works.
-    media = "Audio/Sink" if test else "Audio/Sink/Internal\n        state.restore-props = false"
+    # Must stay a normal sink: with Audio/Sink/Internal it is hidden from the output
+    # list, but PulseAudio clients (Firefox) then hang when they open a stream.
+    media = "Audio/Sink" if test else "Audio/Sink\n        state.restore-props = false"
     amount = 0.0 if "--no-leveler" in sys.argv else LEVELER
     makeup = lin((LEVEL_REF - LEVEL_FLOOR) * amount)
     name = "t440p_speaker_test" if test else "t440p_speaker"

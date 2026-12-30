@@ -72,7 +72,12 @@ Realtek files. It is not made or approved by them.
     systemctl --user restart filter-chain speaker-filter-switch
 
 Keep the normal speaker output selected. WirePlumber puts the filter in front of
-it, and the filter does not show up as an output of its own.
+it. The filter also shows up as a second output, "T440p speakers (factory-like)";
+both sound the same.
+
+Do not hide the second output with `media.class = Audio/Sink/Internal`. I tried,
+and PulseAudio apps such as Firefox went silent (PipeWire 1.6.2). After changes,
+test with `paplay`, not only with `pw-play`, which kept working.
 
 Remove:
 
